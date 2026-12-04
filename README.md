@@ -1,37 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — João Victor Martins
 
-## Getting Started
+Portfólio pessoal focado em posicionamento de **engenheiro back-end de sistemas de alta escala** (pagamentos, plataformas financeiras, arquiteturas multi-tenant).
 
-First, run the development server:
+Single-page, bilíngue (PT/EN), dark-first, com CV em PDF para download.
+
+## Stack
+
+- **Next.js 15** (App Router) + **React 19**
+- **Tailwind CSS v4**
+- **TypeScript**
+- `lucide-react` (ícones)
+- i18n e tema próprios (Context + `localStorage`), sem dependências extras
+
+## Rodando localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre em `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/          # layout, page, providers, globals; /cv e /cv/en (CV para impressão)
+  components/   # Nav, Hero, About, Expertise, Work, Experience, Stack, Credentials, Repos, Contact, Footer, CvDocument
+  data/         # content.ts — todo o conteúdo bilíngue em um só lugar
+  lib/          # i18n e theme (providers + hooks)
+public/         # cv-joao-victor-martins.pdf / -en.pdf
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Atualizando o CV em PDF
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O CV é gerado a partir de `src/data/content.ts`. Depois de editar o conteúdo, com `npm run dev` rodando:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# portifolio-joao
+```powershell
+$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+& $edge --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\public\cv-joao-victor-martins.pdf" http://localhost:3000/cv
+& $edge --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\public\cv-joao-victor-martins-en.pdf" http://localhost:3000/cv/en
+```

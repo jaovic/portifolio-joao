@@ -1,9 +1,13 @@
 "use client";
 
-import "../i18n/i18n";
-import { ReactNode } from "react";
-import { ThemeProvider } from "@/context/ThemeContext";
+import type { ReactNode } from "react";
+import { LanguageProvider } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
 
 export default function Providers({ children }: { children: ReactNode }) {
-	return <ThemeProvider>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider>
+      <LanguageProvider>{children}</LanguageProvider>
+    </ThemeProvider>
+  );
 }
