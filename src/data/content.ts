@@ -25,8 +25,8 @@ export const profile = {
   },
   location: { pt: "Belo Horizonte, MG · Brasil", en: "Belo Horizonte, Brazil" },
   headline: {
-    pt: "Desenvolvedor back-end · PHP/Laravel, Go e Node.js",
-    en: "Back-end developer · PHP/Laravel, Go and Node.js",
+    pt: "Desenvolvedor back-end · PHP, Go e Node.js",
+    en: "Back-end developer · PHP, Go and Node.js",
   },
   tagline: {
     pt: "Carteiras digitais, depósitos, saques, KYC e integrações com PSPs — sistemas multi-tenant que continuam corretos sob concorrência, retries e alta volumetria.",
