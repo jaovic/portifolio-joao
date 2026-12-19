@@ -48,7 +48,7 @@ function load(w,cb){
   f.onload=function(){setTimeout(function(){
     var doc,win;try{doc=f.contentDocument;win=f.contentWindow;}catch(e){}
     if(doc){
-      var st=doc.createElement('style');st.textContent='.reveal{opacity:1!important;animation:none!important;transform:none!important}html{scroll-behavior:auto!important}';doc.head.appendChild(st);
+      var st=doc.createElement('style');st.textContent='.reveal{opacity:1!important;animation:none!important;transform:none!important}html{scroll-behavior:auto!important}::-webkit-scrollbar{width:0!important;height:0!important}html{scrollbar-width:none!important}';doc.head.appendChild(st);
       if(menu){var b=doc.querySelector('button[aria-label=Menu]');if(b)b.click();}
     }
     setTimeout(function(){
