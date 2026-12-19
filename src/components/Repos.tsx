@@ -47,7 +47,7 @@ export default function Repos() {
           href={GITHUB_URL}
           target="_blank"
           rel="noreferrer"
-          className="mt-8 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
+          className="mt-6 py-2 -mb-2 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
         >
           {t(ui.labels.allRepos)} <ArrowUpRight size={15} />
         </a>
