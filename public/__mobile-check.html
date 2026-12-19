@@ -52,7 +52,7 @@ function load(w,cb){
       if(menu){var b=doc.querySelector('button[aria-label=Menu]');if(b)b.click();}
     }
     setTimeout(function(){
-      if(doc){ if(shot) f.style.height=doc.documentElement.scrollHeight+'px'; log.push(audit(doc,win,w)); }
+      if(doc){ if(shot) f.style.height=doc.documentElement.scrollHeight+'px'; log.push(audit(doc,win,w)); var sel=q.get('at'); if(sel){var t=doc.querySelector(sel); if(t){var y=f.getBoundingClientRect().top+window.scrollY+t.getBoundingClientRect().top+(+q.get('dy')||0); setTimeout(function(){window.scrollTo(0,y);},300);}} }
       else { if(shot) f.style.height=(+q.get('h')||9000)+'px'; log.push('W='+w+' (cross-origin, no audit)'); }
       out.textContent=log.join('\n\n'); cb(f);
     },600);
