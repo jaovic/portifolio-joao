@@ -30,7 +30,7 @@ export default function Hero() {
           <p className="mt-8 mono text-sm text-muted">
             {NAME} · {t(profile.role)}
           </p>
-          <h1 className="mt-4 text-[2.6rem] leading-[1.05] sm:text-6xl md:text-7xl font-semibold tracking-[-0.035em] max-w-4xl gradient-text">
+          <h1 className="mt-4 text-[2.6rem] max-[359px]:text-[2.25rem] leading-[1.05] sm:text-6xl md:text-7xl font-semibold tracking-[-0.035em] max-w-4xl gradient-text">
             {t(profile.headline)}
           </h1>
         </Reveal>
@@ -69,7 +69,7 @@ export default function Hero() {
             {metrics.map((m, i) => (
               <div
                 key={i}
-                className={`p-5 md:p-6 border-border ${i % 2 === 1 ? "border-l" : ""} ${
+                className={`p-5 max-[359px]:p-4 md:p-6 border-border ${i % 2 === 1 ? "border-l" : ""} ${
                   i >= 2 ? "border-t md:border-t-0" : ""
                 } ${i === 2 ? "md:border-l" : ""}`}
               >

@@ -67,7 +67,7 @@ export default function Nav() {
           <a
             href={t(CV_URL)}
             download
-            className="hidden sm:inline-flex btn btn-primary h-9 px-3.5 text-sm"
+            className="hidden sm:inline-flex max-[374px]:hidden! whitespace-nowrap btn btn-primary h-9 px-3.5 text-sm"
           >
             <Download size={15} />
             {t(ui.hero.cta_cv)}
